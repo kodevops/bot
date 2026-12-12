@@ -1,0 +1,4 @@
+#!/bin/sh
+
+# 커밋 메시지가 Conventional Commits 규칙을 준수하는지 검사합니다.
+npx --no -- commitlint --edit "$1"

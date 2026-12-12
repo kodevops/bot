@@ -1,36 +1,58 @@
 {
-  "name": "bot",
-  "version": "0.0.0",
+  "name": "kodev-bot",
+  "version": "1.0.0",
   "private": true,
-  "author": "richellin <richellin7@gmail.com>",
-  "description": "kodeveloper",
+  "type": "module",
+  "description": "Kodeveloper 슬랙 봇",
+  "engines": {
+    "node": ">=26.0.0"
+  },
   "scripts": {
-    "lint": "coffeelint scripts",
-    "test": "mocha --compilers coffeescript tests/**/*.coffee"
+    "dev": "tsx watch src/index.ts",
+    "build": "tsc -p tsconfig.build.json",
+    "start": "node dist/index.js",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
+    "lint:md": "markdownlint \"README.md\" \"AGENTS.md\" \"docs/**/*.md\" \".agents/**/*.md\"",
+    "lint:md:fix": "markdownlint --fix \"README.md\" \"AGENTS.md\" \"docs/**/*.md\" \".agents/**/*.md\"",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "prepare": "husky || true"
   },
   "dependencies": {
-    "hubot": "3.3.1",
-    "hubot-diagnostics": "1.0.0",
-    "hubot-google-images": "^0.2.7",
-    "hubot-google-translate": "^0.2.1",
-    "hubot-help": "^1.0.1",
-    "hubot-heroku-keepalive": "^1.0.3",
-    "hubot-maps": "0.0.3",
-    "hubot-pugme": "^0.1.1",
-    "hubot-redis-brain": "1.0.0",
-    "hubot-rules": "^1.0.0",
-    "hubot-scripts": "^2.17.2",
-    "hubot-shipit": "^0.2.1",
-    "hubot-slack": "^4.6.0",
-    "slack-node": "^0.1.8"
-  },
-  "engines": {
-    "node": "8.9.4"
+    "@slack/bolt": "^5.1.0"
   },
   "devDependencies": {
-    "chai": "^4.2.0",
-    "coffeelint": "^2.1.0",
-    "hubot-test-helper": "^1.9.0",
-    "mocha": "^5.2.0"
+    "@commitlint/cli": "^21.3.0",
+    "@commitlint/config-conventional": "^21.3.0",
+    "@eslint/js": "^10.0.0",
+    "@types/node": "^26.6.10",
+    "eslint": "^10.15.0",
+    "eslint-config-prettier": "^10.1.8",
+    "eslint-plugin-jsdoc": "^65.5.4",
+    "husky": "^9.1.7",
+    "lint-staged": "^17.6.3",
+    "markdownlint-cli": "^0.50.1",
+    "prettier": "^3.10.1",
+    "tsx": "^4.23.15",
+    "typescript": "^6.0.0",
+    "typescript-eslint": "^8.74.0",
+    "vitest": "^5.1.1"
+  },
+  "lint-staged": {
+    "**/*.{ts,mts,cts,js,mjs,cjs}": [
+      "eslint --fix",
+      "prettier --write"
+    ],
+    "**/*.{json,yml,yaml}": [
+      "prettier --write --ignore-unknown"
+    ],
+    "**/*.md": [
+      "prettier --write",
+      "markdownlint --fix"
+    ]
   }
 }
