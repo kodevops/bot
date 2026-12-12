@@ -45,6 +45,7 @@ Node.js 26 LTS, TypeScript 6, `@slack/bolt` v5(Socket Mode) 기반으로 동작�
 ├── Dockerfile                  # Node.js 26 LTS 기반 멀티 스테이지(dev / runner) 이미지 정의
 ├── docker-compose.yml          # 로컬 개발 및 검증용 Docker Compose 설정
 ├── manifest.json               # Slack App 생성용 App Manifest 파일
+├── mise.toml                   # mise 런타임 버전 고정 (Node.js 26)
 ├── .env.example                # 환경 변수 설정 예시 파일
 ├── .markdownlint.json          # Markdown 문서 린트 규칙 설정
 ├── commitlint.config.mjs       # 한국어 Conventional Commits 검증 설정
@@ -119,7 +120,14 @@ docker run --rm --env-file .env kodev-bot:prod
 
 ### 2. 로컬 Node.js 환경에서 직접 실행하기
 
-**Node.js 26 LTS 이상**이 설치되어 있는 경우(`mise`, `nvm`, `fnm` 사용 시 `.node-version` / `.nvmrc` 자동 인식) 로컬에서 바로 실행할 수 있습니다.
+**Node.js 26 LTS 이상**이 필요합니다. [`mise`](https://mise.jdx.dev/) 사용 시 저장소 루트의 [`mise.toml`](./mise.toml)로 Node.js 버전이 자동 고정되며, `nvm` / `fnm` 사용 시에는 `.nvmrc` / `.node-version`이 인식됩니다.
+
+> **주의**: `package-lock.json`은 CI와 동일한 Node.js 26(npm) 환경에서 갱신해야 합니다. 다른 버전의 npm으로 갱신하면 CI의 `npm ci`가 락파일 불일치로 실패할 수 있습니다.
+
+```bash
+# mise로 Node.js 26 설치 및 활성화 (최초 1회)
+mise trust && mise install
+```
 
 ```bash
 # 의존성 패키지 설치
