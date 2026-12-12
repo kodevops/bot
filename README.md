@@ -189,6 +189,7 @@ npm run dev
 
 [`workflow.yml`](./.github/workflows/workflow.yml)을 통해 `master` / `main` 브랜치 Push 및 Pull Request 발생 시 Node.js 26 LTS 환경에서 아래 검증이 자동 실행됩니다.
 
+- `npm audit --audit-level=high` (의존성 보안 취약점 검사)
 - `npm run lint` (ESLint 및 JSDoc 검사)
 - `npm run lint:md` (Markdown 문서 린트 검사)
 - `npm run format:check` (Prettier 포맷 검사)

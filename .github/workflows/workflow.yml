@@ -5,22 +5,32 @@ on:
     branches: [master, main]
   pull_request:
 
+# GITHUB_TOKEN 권한을 저장소 읽기 전용으로 최소화합니다.
+permissions:
+  contents: read
+
 jobs:
   check:
     runs-on: ubuntu-latest
 
     steps:
+      # 공급망 공격 방지를 위해 액션은 태그 대신 커밋 SHA로 고정합니다.
       - name: 저장소 체크아웃
-        uses: actions/checkout@v4
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
 
       - name: Node.js 26 LTS 설정
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: '26.x'
           cache: 'npm'
 
       - name: 의존성 설치
         run: npm ci
+
+      - name: 의존성 보안 취약점 검사
+        run: npm audit --audit-level=high
 
       - name: ESLint 및 JSDoc 검사
         run: npm run lint
