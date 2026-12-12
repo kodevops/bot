@@ -1,26 +1,41 @@
-name: Main workflow
+name: CI
 
-on: [push]
+on:
+  push:
+    branches: [master, main]
+  pull_request:
 
 jobs:
-  build:
-
+  check:
     runs-on: ubuntu-latest
 
-    strategy:
-      matrix:
-        node-version: [10.x]
-
     steps:
-    - uses: actions/checkout@master
-    - name: Use Node.js ${{ matrix.node-version }}
-      uses: actions/setup-node@master
-      with:
-        node-version: ${{ matrix.node-version }}
-    - name: npm install, lint and test
-      run: |
-        npm ci
-        npm run lint
-        npm test
-      env:
-        CI: true
+      - name: 저장소 체크아웃
+        uses: actions/checkout@v4
+
+      - name: Node.js 26 LTS 설정
+        uses: actions/setup-node@v4
+        with:
+          node-version: '26.x'
+          cache: 'npm'
+
+      - name: 의존성 설치
+        run: npm ci
+
+      - name: ESLint 및 JSDoc 검사
+        run: npm run lint
+
+      - name: Markdown 문서 린트 검사
+        run: npm run lint:md
+
+      - name: Prettier 코드 포맷 검사
+        run: npm run format:check
+
+      - name: TypeScript 타입 검사
+        run: npm run typecheck
+
+      - name: 단위 테스트 실행
+        run: npm test
+
+      - name: 프로덕션 빌드 검증
+        run: npm run build
