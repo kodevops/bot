@@ -1,0 +1,18 @@
+# 로컬 개발 및 테스트 실행을 위한 Docker Compose 설정입니다.
+services:
+  bot:
+    container_name: kodev-bot
+    build:
+      context: .
+      target: dev
+    env_file:
+      - path: .env
+        required: false
+    volumes:
+      - .:/app
+      - bot_node_modules:/app/node_modules
+    command: npm run dev
+    restart: unless-stopped
+
+volumes:
+  bot_node_modules:
