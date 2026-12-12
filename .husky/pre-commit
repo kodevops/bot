@@ -1,0 +1,11 @@
+#!/bin/sh
+
+# 현재 브랜치 확인 (main / master 직접 커밋 방지)
+CURRENT_BRANCH=$(git branch --show-current)
+if [ "$CURRENT_BRANCH" = "main" ] || [ "$CURRENT_BRANCH" = "master" ]; then
+  echo "❌ [pre-commit] 오류: '${CURRENT_BRANCH}' 브랜치에는 직접 커밋할 수 없습니다. 작업 브랜치(예: feat/..., chore/...)를 생성한 뒤 커밋해 주세요." >&2
+  exit 1
+fi
+
+# 스테이징된 변경 파일에 대해 ESLint, Prettier, markdownlint 자동 검증·수정 실행
+npx --no -- lint-staged
